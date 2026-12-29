@@ -130,7 +130,6 @@ function App() {
             {projects.find((project) => project.featured) && (() => {
               const featured = projects.find((project) => project.featured)!;
               return <button className="featured-strip" onClick={() => { navigate("work"); setDetail({ kind: "project", item: featured }); }}>
-                <span className="featured-mark" aria-hidden="true">✳</span>
                 <span className="featured-copy"><small>ON MY DESK <i>·</i> SOMETHING I MADE</small><strong>{featured.title}</strong></span>
                 <span className="featured-arrow" aria-hidden="true">↗</span>
               </button>;
@@ -241,14 +240,14 @@ function HomeView({ onNavigate }: { onNavigate: (section: SectionId) => void }) 
         <button className="secondary-action" onClick={() => onNavigate("links")}>Get in touch</button>
       </div>
       {profile.skills?.length ? <div className="skills-preview">
-        <div className="skills-preview-heading"><span>TOOLS & THINGS I DO</span><span aria-hidden="true">✳</span></div>
+        <div className="skills-preview-heading"><span>TOOLS & THINGS I DO</span></div>
         {profile.skills.map((group) => <div className="skill-group" key={group.category}>
           <strong>{group.category}</strong>
           <div>{group.items.map((skill) => <span className="skill-chip" key={skill}>{skill}</span>)}</div>
         </div>)}
       </div> : null}
       <div className="home-divider" />
-      <div className="home-note"><span className="note-icon" aria-hidden="true">✳</span><p>Everything you see here comes from simple content files. <button onClick={() => onNavigate("lab")}>See what’s inside <span aria-hidden="true">→</span></button></p></div>
+      <div className="home-note"><p>Everything you see here comes from simple content files. <button onClick={() => onNavigate("lab")}>See what’s inside <span aria-hidden="true">→</span></button></p></div>
     </div>
   );
 }
@@ -277,7 +276,7 @@ function WorkView({ onSelect }: { onSelect: (kind: "experience" | "project", ite
         {projects.length ? <div className="entry-list">{projects.map((project, index) => (
           <button className="entry-card project-card" key={project.id} onClick={() => onSelect("project", project)}>
             <span className="entry-number">{String(index + 1).padStart(2, "0")}</span>
-            <span className="project-cover">{project.cover ? <img src={assetUrl(project.cover)} alt="" onError={(event) => { event.currentTarget.remove(); event.currentTarget.parentElement?.classList.add("media-fallback"); }} /> : <span aria-hidden="true">✳</span>}</span>
+            <span className="project-cover">{project.cover ? <img src={assetUrl(project.cover)} alt="" onError={(event) => { event.currentTarget.remove(); event.currentTarget.parentElement?.classList.add("media-fallback"); }} /> : null}</span>
             <span className="entry-main"><strong>{project.title}</strong><small>{project.summary}</small><span className="tag-row">{project.tags.map((tag) => <em key={tag}>{tag}</em>)}</span></span>
             <span className="entry-arrow" aria-hidden="true">↗</span>
           </button>
@@ -326,7 +325,7 @@ function LinksView() {
         <a className="social-link" href={link.url} key={`${link.label}-${link.url}`} target={external(link.url) ? "_blank" : undefined} rel={external(link.url) ? "noreferrer" : undefined}>
           <span className="social-glyph" aria-hidden="true">{link.kind === "email" ? "@" : "↗"}</span><span><strong>{link.label}</strong><small>{link.kind || "Open link"}</small></span><span className="social-arrow" aria-hidden="true">↗</span>
         </a>
-      ))}</div> : <div className="empty-links"><span aria-hidden="true">✳</span><h3>Your links, your call.</h3><p>No contact or social links have been supplied. Add only the destinations you want to share in <code>content/links.json</code>.</p></div>}
+      ))}</div> : <div className="empty-links"><h3>Your links, your call.</h3><p>No contact or social links have been supplied. Add only the destinations you want to share in <code>content/links.json</code>.</p></div>}
       <div className="privacy-note"><span aria-hidden="true">◉</span><span>Only links explicitly added to the content files are shown here.</span></div>
     </div>
   );
@@ -433,7 +432,7 @@ function LabDetail({ lab }: { lab: Lab }) {
   const path = assetUrl(lab.path);
   return <>
     <p className="detail-lead">{lab.summary}</p>
-    {lab.audience && <p className="lab-audience"><span aria-hidden="true">✳</span> {lab.audience}</p>}
+    {lab.audience && <p className="lab-audience">{lab.audience}</p>}
     <div className="embed-wrap lab-embed"><h3>Interactive demo</h3><iframe title={`${lab.title} interactive lab`} src={path} loading="lazy" /><p className="embed-fallback">If the embedded lab is unavailable, open the standalone page.</p><a href={path} target="_blank" rel="noreferrer">Open this lab in a new tab ↗</a></div>
   </>;
 }
