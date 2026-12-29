@@ -43,6 +43,7 @@ The profile and experience records are populated from the supplied resume. The L
 
 ## Accessibility and interaction
 
+- On wide screens, the portfolio scene and section content scroll independently; compact layouts use normal page scrolling.
 - Each section-themed object is a button, also listed in regular navigation and quick links. Keyboard focus and hover identify the topic.
 - In 3D view, layered CSS objects suggest a profile orb, project cards, an open book, a medal, linked rings, and a lab flask. The objects stay still while the spotlight glides between them.
 - Choose **2D view** for flattened objects, or use the normal content navigation if CSS transforms are unavailable.
