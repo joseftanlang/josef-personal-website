@@ -31,7 +31,7 @@ content/
   labs/<lab-id>/index.html
 ```
 
-- `profile.json`: `name`, `eyebrow`, `headline`, `intro`, optional `location`/`avatar`, categorized `skills`, and all five section records (`work`, `school`, `certifications`, `links`, `lab`).
+- `profile.json`: `name`, `eyebrow`, `headline`, `intro`, optional `location`/`avatar`, categorized `skills`, and all five section records (`work`, `school`, `certifications`, `links`, `lab`). Put shared profile photos in `public/` (for example `public/images/news_photo.png`) and set `avatar` to `/images/news_photo.png`; it appears in the header and profile orb and is used as the site icon.
 - `links.json`: `{ "links": [{ "label": "...", "url": "https://…", "kind": "..." }] }`. It may stay empty. Only add contact and social destinations you actually want to publish.
 - Project metadata requires `id`, `title`, `summary`, and `tags`. Optional details include `featured`, `problem`, `role`, `stack`, `lessons`, `repositoryUrl`, `demoUrl`, `cover`, and `demoPath`. Link/image values may be relative local paths or `http(s)` URLs. Store local project media under its project folder and use a path such as `content/projects/<project-id>/cover.png`. Missing optional media is not a build error; cards use a designed fallback.
 - Experience metadata requires `id`, `role`, `organization`, `category` (`Leadership`, `Internship`, or `Volunteer`), `startDate` (`YYYY-MM`), and `summary`. `endDate` may be a `YYYY-MM` value or `present`; `highlights`, `skills`, and `location` are optional.

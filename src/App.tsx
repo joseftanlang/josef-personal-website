@@ -97,7 +97,9 @@ function App() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="topbar">
         <a className="brand" href="#home" onClick={(event) => { event.preventDefault(); navigate("home"); }}>
-          <span className="brand-mark" aria-hidden="true">J.</span>
+          <span className="brand-mark" aria-hidden="true">
+            {profile.avatar ? <img src={assetUrl(profile.avatar)} alt="" /> : "J."}
+          </span>
           <span><strong>{profile.name}</strong><small>Personal portfolio</small></span>
         </a>
         <nav className="top-nav" aria-label="Main navigation">
@@ -149,7 +151,7 @@ function App() {
                     onClick={() => navigate(id)}
                   >
                     <span className={`zone-object object-${id}`} aria-hidden="true">
-                      {id === "home" && <><i>J</i><b>✦</b></>}
+                      {id === "home" && <>{profile.avatar ? <span className="home-avatar"><img src={assetUrl(profile.avatar)} alt="" /></span> : <i>J</i>}<b>✦</b></>}
                       {id === "work" && <><i className="project-card-back" /><i className="project-card-front"><b>{"{}"}</b><em><i /><i /><i /></em></i></>}
                       {id === "school" && <><i className="book-page book-left" /><i className="book-page book-right" /><b className="book-spine" /></>}
                       {id === "certifications" && <><i className="medal-ribbon ribbon-left" /><i className="medal-ribbon ribbon-right" /><b className="medal-face">✦</b></>}

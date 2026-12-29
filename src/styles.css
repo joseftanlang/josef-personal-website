@@ -32,7 +32,8 @@ a { color: inherit; }
 .skip-link:focus { transform: translateY(0); }
 .topbar { height: 76px; padding: 0 clamp(22px, 5vw, 82px); display: flex; align-items: center; border-bottom: 1px solid var(--stroke); gap: clamp(20px, 3vw, 48px); }
 .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; flex: 0 0 auto; }
-.brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 11px 11px 11px 3px; background: #c7d9c8; color: #14232a; font: 600 16px "Playfair Display", Georgia, serif; }
+.brand-mark { width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(207, 218, 205, .4); border-radius: 50%; background: #c7d9c8; color: #14232a; font: 600 16px "Playfair Display", Georgia, serif; }
+.brand-mark img { width: 100%; height: 100%; object-fit: cover; transform: translateY(35%) scale(1.35); }
 .brand strong { display: block; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
 .brand small { display: block; color: #87958f; font: 9px var(--mono); margin-top: 3px; letter-spacing: .045em; }
 .top-nav { display: flex; align-self: stretch; align-items: center; gap: clamp(13px, 2vw, 28px); margin: 0 auto; }
@@ -99,6 +100,8 @@ a { color: inherit; }
 .object-home { display: grid; place-items: center; }
 .object-home::before { content: ""; position: absolute; inset: 8px 13px; border: 1px solid rgba(219, 231, 206, .65); border-radius: 50%; background: radial-gradient(circle at 32% 25%, #dce8cf, #8ab1a1 48%, #527a78 100%); box-shadow: inset -7px -8px 0 rgba(22, 47, 54, .22), 0 7px 0 #36565b; transform: translateZ(7px); }
 .object-home > i { position: relative; z-index: 1; display: grid; place-items: center; width: 41px; height: 41px; border: 1px solid rgba(248, 238, 206, .74); border-radius: 50%; color: #f4e7c8; font: 500 29px "Playfair Display", Georgia, serif; text-shadow: 0 2px 5px rgba(11, 27, 34, .4); transform: translateZ(20px); }
+.home-avatar { position: relative; z-index: 1; display: block; width: 42px; height: 42px; overflow: hidden; border: 1px solid rgba(248, 238, 206, .74); border-radius: 50%; box-shadow: 0 4px 9px rgba(11, 27, 34, .38); transform: translateZ(20px); }
+.home-avatar img { width: 100%; height: 100%; object-fit: cover; transform: translateY(35%) scale(1.35); }
 .object-home > b { position: absolute; top: 3px; right: 8px; color: #f1d59a; font-size: 16px; text-shadow: 0 0 11px rgba(255, 217, 147, .7); transform: translateZ(25px); }
 .object-work .project-card-back, .object-work .project-card-front { position: absolute; display: block; width: 44px; height: 54px; border: 1px solid rgba(224, 236, 219, .55); border-radius: 5px; }
 .object-work .project-card-back { top: 9px; left: 14px; background: linear-gradient(145deg, #d2ab79, #927b62); box-shadow: 0 5px 0 #5b564f; transform: rotateZ(-13deg) translateZ(2px); }
