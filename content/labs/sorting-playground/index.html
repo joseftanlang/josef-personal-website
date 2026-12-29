@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Insertion sort playground</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; background: #13222d; color: #f1f5f2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 1.25rem; }
+    main { max-width: 42rem; margin: auto; }
+    h1 { font-size: 1.35rem; margin: 0 0 .35rem; }
+    p { color: #b6c5c6; margin: 0 0 1rem; }
+    .controls { display: flex; gap: .65rem; flex-wrap: wrap; }
+    button { border: 1px solid #4b716d; border-radius: .6rem; padding: .65rem .9rem; background: #24443f; color: white; font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #ffd28a; outline-offset: 3px; }
+    #bars { min-height: 11rem; display: flex; align-items: end; gap: .45rem; padding: 1rem 0; }
+    .bar { flex: 1; min-width: 1.5rem; border-radius: .4rem .4rem 0 0; background: #82d3bd; display: grid; place-items: start center; color: #13222d; font-weight: 700; padding-top: .3rem; transition: height .22s ease, background .22s ease; }
+    .bar.active { background: #ffcc7a; }
+    #status { min-height: 1.6em; color: #d4e7e0; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Insertion sort</h1>
+    <p>Each value is inserted into the sorted portion on its left. Try stepping through or sorting the full list.</p>
+    <div class="controls">
+      <button id="step" type="button">Next step</button>
+      <button id="run" type="button">Sort all</button>
+      <button id="reset" type="button">Reset values</button>
+    </div>
+    <div id="bars" role="img" aria-label="Values awaiting sort"></div>
+    <p id="status" aria-live="polite"></p>
+  </main>
+  <script>
+    (() => {
+      const original = [42, 18, 64, 27, 51, 35, 73, 12];
+      let values = [...original], cursor = 1, key, j, phase = "pick";
+      const bars = document.querySelector("#bars"), status = document.querySelector("#status");
+      function draw(active = -1) {
+        bars.replaceChildren(...values.map((value, i) => {
+          const bar = document.createElement("span");
+          bar.className = "bar" + (i === active ? " active" : "");
+          bar.style.height = `${Math.max(18, value * 1.7)}px`;
+          bar.textContent = String(value);
+          return bar;
+        }));
+        bars.setAttribute("aria-label", `Current values: ${values.join(", ")}`);
+      }
+      function step() {
+        if (cursor >= values.length) { status.textContent = "Sorted! Press Reset values to try again."; draw(); return false; }
+        if (phase === "pick") { key = values[cursor]; j = cursor - 1; phase = "shift"; }
+        if (j >= 0 && values[j] > key) { values[j + 1] = values[j]; values[j] = key; draw(j); status.textContent = `Moved ${key} left past a larger value.`; j--; return true; }
+        values[j + 1] = key; cursor++; phase = "pick"; draw(j + 1);
+        status.textContent = cursor >= values.length ? "Sorted! Press Reset values to try again." : `Placed ${key}. The first ${cursor} values are now sorted.`;
+        return cursor < values.length;
+      }
+      document.querySelector("#step").addEventListener("click", step);
+      document.querySelector("#run").addEventListener("click", () => { while (step()) {} });
+      document.querySelector("#reset").addEventListener("click", () => { values = [...original]; cursor = 1; phase = "pick"; draw(); status.textContent = "Fresh list ready."; });
+      draw(); status.textContent = "Ready — choose Next step to begin.";
+    })();
+  </script>
+</body>
+</html>

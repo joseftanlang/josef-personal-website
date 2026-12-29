@@ -1,0 +1,29 @@
+{
+  "name": "Josef Tan Kai Heng",
+  "eyebrow": "Computer Engineering student · Community builder",
+  "headline": "Studying computer engineering; building things with and for people.",
+  "intro": "I’m Josef, a Computer Engineering student at Singapore Polytechnic interested in computer architecture and cloud infrastructure. Outside class, I help run youth and migrant-community programs in Singapore and across Southeast Asia.",
+  "location": "Singapore",
+  "avatar": "",
+  "skills": [
+    {
+      "category": "Programming & embedded",
+      "items": ["Python", "C", "C++", "JavaScript", "HTML/CSS", "Dart", "SQL / NoSQL", "Assembly", "VBA", "STM32", "Raspberry Pi", "Arduino"]
+    },
+    {
+      "category": "Cloud & software tools",
+      "items": ["AWS fundamentals", "Azure fundamentals", "MongoDB", "Firebase", "UiPath", "Power Automate", "Android development"]
+    },
+    {
+      "category": "Engineering & community",
+      "items": ["Microchip design", "Electrical circuit design", "AutoCAD 2D/3D", "Project management", "Event planning", "Community partnerships", "Team leadership", "Data analysis"]
+    }
+  ],
+  "sections": [
+    { "id": "work", "label": "Work & volunteering", "description": "Roles, community work, and projects." },
+    { "id": "school", "label": "Education", "description": "A learning timeline." },
+    { "id": "certifications", "label": "Credentials", "description": "Certificates and badges." },
+    { "id": "links", "label": "Links", "description": "Ways to get in touch." },
+    { "id": "lab", "label": "Learning lab", "description": "Small interactive experiments." }
+  ]
+}

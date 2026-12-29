@@ -1,0 +1,8 @@
+{
+  "id": "sorting-playground",
+  "title": "Sorting playground",
+  "summary": "Watch insertion sort build an ordered list, one comparison at a time.",
+  "audience": "Beginner friendly",
+  "path": "labs/sorting-playground/index.html",
+  "tags": ["Algorithms", "Interactive"]
+}

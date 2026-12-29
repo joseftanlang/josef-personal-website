@@ -1,0 +1,16 @@
+{
+  "id": "wetec-engineering-internship",
+  "role": "Software and Hardware Engineer Intern",
+  "organization": "Wetec",
+  "category": "Internship",
+  "startDate": "2026-08",
+  "endDate": "2026-10",
+  "location": "Singapore",
+  "summary": "Worked on environmental technology, measurement software, and field weather-station support.",
+  "highlights": [
+    "Developed about seven software projects and one hardware project using C++, Python, Raspberry Pi, and Arduino.",
+    "Worked on software for geological measurements and data collection.",
+    "Installed and maintained weather stations and collaborated with private- and public-sector stakeholders."
+  ],
+  "skills": ["C++", "Python", "Raspberry Pi", "Arduino", "Weather stations"]
+}

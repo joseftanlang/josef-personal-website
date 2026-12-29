@@ -1,0 +1,16 @@
+{
+  "id": "fpt-embedded-internship",
+  "role": "Embedded Systems Intern",
+  "organization": "FPT",
+  "category": "Internship",
+  "startDate": "2026-03",
+  "endDate": "2026-08",
+  "location": "Ho Chi Minh City, Vietnam",
+  "summary": "Contributed to embedded firmware and hardware work for a camera system.",
+  "highlights": [
+    "Programmed in C and C++ for the STM32L151 microcontroller and AK Kit Foundation platform.",
+    "Contributed firmware and hardware components to the FPT camera system.",
+    "Documented technical processes and worked with teammates across software and hardware."
+  ],
+  "skills": ["C", "C++", "STM32L151", "Embedded systems", "Firmware"]
+}
